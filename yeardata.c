@@ -16,7 +16,7 @@ for (i = 0; i < NB_ANNEES; i++){
 }
 
 //  comparaison pour le tri
-static int comparer(const void *a, const void *b)
+int comparer(const void *a, const void *b)
 {
     long long x = *(const long long *)a;
     long long y = *(const long long *)b;
