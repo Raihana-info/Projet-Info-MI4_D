@@ -68,8 +68,7 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[]){
             exit(EXIT_FAILURE);
         }
 
-        if (annee < ANNEE_MIN || annee > ANNEE_MAX ||
-            id_accident < 0 || id_accident > 99999999)
+        if (annee < ANNEE_MIN || annee > ANNEE_MAX ||id_accident < 0 || id_accident > 99999999)
         {
             printf("Erreur : annee ou identifiant invalide.\n");
             fclose(fichier);
