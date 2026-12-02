@@ -16,8 +16,7 @@ for (i = 0; i < NB_ANNEES; i++){
 }
 
 //  comparaison pour le tri
-int comparer(const void *a, const void *b)
-{
+int comparer(const void *a, const void *b){
     long long x = *(const long long *)a;
     long long y = *(const long long *)b;
 
@@ -31,8 +30,7 @@ int comparer(const void *a, const void *b)
 }
 
 // Lecture du fichier et calcul des statistiques
-void lire_fichier(const char *nom_fichier, StatAnnee tab[])
-{
+void lire_fichier(const char *nom_fichier, StatAnnee tab[]){
     FILE *fichier;
     char ligne[256];
 
@@ -49,28 +47,21 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[])
 
     fichier = fopen(nom_fichier, "r");
 
-    if (fichier == NULL)
-    {
+    if (fichier == NULL){
         printf("Erreur : impossible d'ouvrir le fichier.\n");
         exit(EXIT_FAILURE);
     }
 
     // Ignorer la premiere ligne du CSV
-    if (fgets(ligne, sizeof(ligne), fichier) == NULL)
-    {
+    if (fgets(ligne, sizeof(ligne), fichier) == NULL){
         printf("Erreur : fichier vide.\n");
         fclose(fichier);
         exit(EXIT_FAILURE);
     }
 
     // Lecture des lignes du fichier
-    while (fgets(ligne, sizeof(ligne), fichier) != NULL)
-    {
-        if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d;%d;%d;%d",
-                   &annee, &id_accident, vehicule,
-                   &position, &type, &gravite,
-                   &genre, &naissance, &trajet) != 9)
-        {
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL){
+        if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d;%d;%d;%d", &annee, &id_accident, vehicule, &position, &type, &gravite, &genre, &naissance, &trajet) != 9){
             printf("Erreur : ligne CSV incorrecte.\n");
             fclose(fichier);
             free(identifiants);
@@ -112,18 +103,15 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[])
         }
 
         // Agrandissement du tableau si necessaire
-        if (taille == capacite)
-        {
+        if (taille == capacite){
             if (capacite == 0)
                 capacite = 100;
             else
                 capacite = capacite * 2;
 
-            temp = realloc(identifiants,
-                           capacite * sizeof(long long));
+            temp = realloc(identifiants, capacite * sizeof(long long));
 
-            if (temp == NULL)
-            {
+            if (temp == NULL){
                 printf("Erreur : allocation impossible.\n");
                 free(identifiants);
                 fclose(fichier);
@@ -134,14 +122,12 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[])
         }
 
         // Association de l'annee et de l'identifiant
-        identifiants[taille] =
-            (long long)annee * 100000000LL + id_accident;
+        identifiants[taille] = (long long)annee * 100000000LL + id_accident;
 
         taille++;
     }
 
-    if (ferror(fichier))
-    {
+    if (ferror(fichier)){
         printf("Erreur : lecture du fichier impossible.\n");
         fclose(fichier);
         free(identifiants);
@@ -151,17 +137,14 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[])
     fclose(fichier);
 
     // Tri des identifiants d'accidents
-    if (taille > 1)
-    {
+    if (taille > 1){
         qsort(identifiants, taille,
               sizeof(long long), comparer);
     }
 
     // Comptage des accidents sans doublons
-    for (i = 0; i < taille; i++)
-    {
-        if (i == 0 || identifiants[i] != identifiants[i - 1])
-        {
+    for (i = 0; i < taille; i++){
+        if (i == 0 || identifiants[i] != identifiants[i - 1]){
             annee = identifiants[i] / 100000000LL;
             indice = annee - ANNEE_MIN;
 
@@ -173,8 +156,7 @@ void lire_fichier(const char *nom_fichier, StatAnnee tab[])
 }
 
 // Affichage des statistiques d'une annee
-void afficher(StatAnnee tab[], int annee)
-{
+void afficher(StatAnnee tab[], int annee){
     int indice = annee - ANNEE_MIN;
 
     printf("\n================================\n");
@@ -200,8 +182,7 @@ void afficher(StatAnnee tab[], int annee)
 }
 
 // Menu de consultation
-void menu(StatAnnee tab[])
-{
+void menu(StatAnnee tab[]){
     int choix;
     int c;
 
@@ -239,8 +220,7 @@ void menu(StatAnnee tab[])
 }
 
 // Fonction principale du mode YEAR_DATA
-void year_data(const char *nom_fichier)
-{
+void year_data(const char *nom_fichier){
     StatAnnee tab[NB_ANNEES];
 
     initialiser(tab);
