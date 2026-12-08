@@ -1,7 +1,4 @@
-//
- // utilitaires.c
- // Petits outils communs a tous les modules.
- 
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,14 +6,13 @@
 
 #define TAILLE_SAISIE 64   // une saisie correcte est un petit nombre 
 
-// Affiche le message d'erreur et arrete le programme avec le code 1.
-// Le sujet n'impose pas de liberer la memoire en cas d'erreur. 
-void erreur_fatale(const char *message) {
+
+void erreur_fatale(char *message) {
     fprintf(stderr, "Erreur : %s\n", message);
     exit(1);
 }
 
-// Jette la fin de la ligne en cours de saisie 
+
 void vider_ligne(void)
 {
     int c;
@@ -25,14 +21,8 @@ void vider_ligne(void)
     } while (c != '\n' && c != EOF);
 }
 
-// Pose la question et lit un nombre entier au clavier, compris entre min et max.
- // Redemande tant que la saisie est invalide.
- // Renvoie 1 et met le nombre dans *valeur si la saisie est correcte.
- // Renvoie 0 si la saisie est terminee (Ctrl-D) : il n'y a plus rien a lire.
- // Dans le sscanf : %9d = 9 chiffres au plus (evite un nombre trop grand pour un int),
- // %c doit ne rien trouver apres le nombre (refuse "12abc"). 
 
- int demander_entier(const char *question, int min, int max, int *valeur) {
+ int demander_entier(char *question, int min, int max, int *valeur) {
     char saisie[TAILLE_SAISIE];
     char en_trop;
     int lu;
