@@ -1,24 +1,20 @@
 
- //mode_annee.h
- //Mode YEAR_DATA : statistiques par année.
- 
-
 #ifndef MODE_ANNEE_H
 #define MODE_ANNEE_H
 
 #include "ligne.h"
 
-// Statistiques d'une année 
+
 typedef struct {
-    unsigned int accidents;         // nombre d'accidents (sans doublon) 
-    unsigned int indemnes;          // victimes indemnes 
-    unsigned int tues;              // victimes tuées 
-    unsigned int blesses_graves;    // blessés graves 
-    unsigned int blesses_legers;    // blessés légers 
-    unsigned int non_renseignes;    // gravité absente ou inconnue 
+    int accidents;        
+    int indemnes;         
+    int tues;             
+    int blesses_graves;    
+    int blesses_legers;    
+    int non_renseignes;  
 } stats_annee;
 
-int lancer_mode_annee(const char *chemin);
+int lancer_mode_annee(char *chemin);
 
 #endif
 
