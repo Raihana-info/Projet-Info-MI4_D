@@ -6,7 +6,7 @@
 
 typedef struct noeud_age {
     int age;
-    unsigned int effectifs[NB_TYPES_USAGER][NB_GENRES];
+    int effectifs[NB_TYPES_USAGER][NB_GENRES];
     struct noeud_age *suivant;
 } noeud_age;
 
@@ -17,6 +17,6 @@ typedef struct {
 
 
  
-int lancer_mode_age(const char *chemin);
+int lancer_mode_age(char *chemin);
 
 #endif
