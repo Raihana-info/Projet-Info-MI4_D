@@ -1,23 +1,18 @@
-
 #ifndef LECTEUR_CSV_H
 #define LECTEUR_CSV_H
 
 #include <stdio.h>
 #include "ligne.h"
 
-// Un fichier CSV en cours de lecture 
 typedef struct {
-    FILE *fichier;                  // le fichier ouvert 
-    unsigned long numero_ligne;     // numero de la derniere ligne lue (pour les messages d'erreur) 
-} lecteur_csv;
+    FILE *fichier;                  
+    long numero_ligne;   
 
-// Ouvre le fichier et verifie sa ligne d'en-tete. 
-lecteur_csv csv_ouvrir(const char *chemin);
 
-// Lit la ligne suivante dans *ligne. Renvoie 1 si une ligne a ete lue, 0 a la fin du fichier. 
+lecteur_csv csv_ouvrir(char *chemin);
+
 int csv_lire_ligne(lecteur_csv *lecteur, ligne_csv *ligne);
 
-// Age de la victime, ou -1 si inconnu ou impossible 
-int age_victime(const ligne_csv *ligne);
+int age_victime(ligne_csv *ligne);
 
 #endif
