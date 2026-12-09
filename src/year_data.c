@@ -5,7 +5,6 @@
 #include "utilitaires.h"
 
 #define COEF_ANNEE (ID_MAX + 1)    
-#define CAPACITE_DEPART 1000       
 
 
 void initialiser(stats_annee stats[]) {
@@ -22,23 +21,53 @@ void initialiser(stats_annee stats[]) {
 }
 
 
-int comparer(const void *a, const void *b)
+void fusionner(int tab[], int temp[], int debut, int milieu, int fin)
 {
-    unsigned int x = *(const unsigned int *)a;
-    unsigned int y = *(const unsigned int *)b;
+    int i = debut;         
+    int j = milieu + 1;    
+    int k = debut;       
 
-    if (x < y) {
-        return -1;
+    while (i <= milieu && j <= fin) {
+        if (tab[i] <= tab[j]) {
+            temp[k] = tab[i];
+            i++;
+        } else {
+            temp[k] = tab[j];
+            j++;
+        }
+        k++;
     }
-    if (x > y) {
-        return 1;
+    while (i <= milieu) {
+        temp[k] = tab[i];
+        i++;
+        k++;
     }
-    return 0;
+    while (j <= fin) {
+        temp[k] = tab[j];
+        j++;
+        k++;
+    }
+    for (k = debut; k <= fin; k++) {
+        tab[k] = temp[k];
+    }
 }
 
 
-void compter_victime(stats_annee *s, int gravite)
+void trier(int tab[], int temp[], int debut, int fin)
 {
+    int milieu;
+
+    if (debut < fin) {
+        milieu = (debut + fin) / 2;
+        trier(tab, temp, debut, milieu);
+        trier(tab, temp, milieu + 1, fin);
+        fusionner(tab, temp, debut, milieu, fin);
+    }
+}
+
+
+void compter_victime(stats_annee *s, int gravite) {
+    
     switch (gravite) {
     case 1:
         s->indemnes++;
@@ -72,8 +101,7 @@ int compter_lignes(char *chemin) {
 }
 
 
-int lire_fichier_annee(char *chemin, stats_annee stats[], int cles[], int nb_cles)
-{
+int lire_fichier_annee(char *chemin, stats_annee stats[], int cles[], int nb_cles) {
     lecteur_csv lecteur = csv_ouvrir(chemin);
     ligne_csv ligne;
     int taille = 0;
@@ -87,12 +115,22 @@ int lire_fichier_annee(char *chemin, stats_annee stats[], int cles[], int nb_cle
     return taille;
 }
 
-void compter_accidents(stats_annee stats[], int cles[], int nb_cles)
-{
+int *reserver_cles(int nb_cles) {
+    int *cles = malloc(nb_cles * sizeof(int));
+
+    if (cles == NULL && nb_cles > 0) erreur_fatale("memoire insuffisante.");
+    return cles;
+}
+
+void compter_accidents(stats_annee stats[], int cles[], int nb_cles){
+    
+    int *temp;
     int i;
 
     if (nb_cles > 1) {
-        qsort(cles, nb_cles, sizeof(int), comparer);
+        temp = reserver_cles(nb_cles);  
+        trier(cles, temp, 0, nb_cles - 1);
+        free(temp);
     }
     for (i = 0; i < nb_cles; i++) {
         if (i == 0 || cles[i] != cles[i - 1]) {
@@ -107,8 +145,7 @@ int total_victimes(stats_annee *s) {
 
 
 
-void afficher_annee(stats_annee *s, int annee)
-{
+void afficher_annee(stats_annee *s, int annee) {
     printf("\n=== Annee %d ===\n", annee);
     if (s->accidents == 0) {
         printf("Aucun accident dans le fichier pour cette annee.\n\n");
@@ -126,35 +163,21 @@ void afficher_annee(stats_annee *s, int annee)
     printf("\n");
 }
 
-void menu_annee(stats_annee stats[])
-{
+void menu_annee(stats_annee stats[]) {
     int annee;
-
     printf("Annees possibles : %d a %d.\n", ANNEE_MIN, ANNEE_MAX);
     while (demander_entier("Quelle annee consulter ? (0 pour quitter) : ", 0, ANNEE_MAX, &annee)
            && annee != 0) {
         if (annee < ANNEE_MIN) {
             printf("Annee hors de la periode %d a %d.\n", ANNEE_MIN, ANNEE_MAX);
-        } else {
-            afficher_annee(&stats[annee - ANNEE_MIN], annee);
-        }
+        } 
+        else afficher_annee(&stats[annee - ANNEE_MIN], annee);
     }
     printf("Au revoir.\n");
 }
 
 
-int *reserver_cles(int nb_cles)
-{
-    int *cles = malloc(nb_cles * sizeof(int));
-
-    if (cles == NULL && nb_cles > 0) {  
-        erreur_fatale("memoire insuffisante.");
-    }
-    return cles;
-}
-
-int lancer_mode_annee(char *chemin)
-{
+int lancer_mode_annee(char *chemin) {
     stats_annee stats[NB_ANNEES];   
     int *cles;
     int nb_cles;
