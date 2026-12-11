@@ -37,9 +37,8 @@ void choixAge(Age *liste) {
 
             type = saisir();
 
-            // Verification des choix
-            if (genre < 0 || genre > 2
-                || type < 0 || type > 3) {
+           
+            if (genre < 0 || genre > 2 || type < 0 || type > 3) {
                 printf("Erreur : filtre invalide.\n");
             }
             else {
