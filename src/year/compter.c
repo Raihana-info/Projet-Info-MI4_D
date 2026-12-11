@@ -26,7 +26,7 @@ void compter(FILE *f, Annee tab[20]) {
     int *temp;
     int taille;
 
-    // Initialisation des tableaux d'identifiants
+
     for (i = 0; i < 20; i++) {
         vus[i] = NULL;
         tailles[i] = 0;
@@ -36,10 +36,10 @@ void compter(FILE *f, Annee tab[20]) {
 
         i = l.annee - 2005;
 
-        // Agrandissement du tableau si necessaire
+   
         if (l.id >= tailles[i]) {
 
-            // Verification de la taille du tableau
+        
             if (l.id > INT_MAX - 1000) {
                 printf("Erreur : identifiant trop grand.\n");
 
@@ -75,13 +75,12 @@ void compter(FILE *f, Annee tab[20]) {
             tailles[i] = taille;
         }
 
-        // On compte chaque accident une seule fois
         if (vus[i][l.id] == 0) {
             tab[i].accidents++;
             vus[i][l.id] = 1;
         }
 
-        // Comptage selon la gravite
+       
         if (l.gravite == 1) {
             tab[i].indemnes++;
         }
@@ -96,7 +95,7 @@ void compter(FILE *f, Annee tab[20]) {
         }
     }
 
-    // Liberation de la memoire
+ 
     for (i = 0; i < 20; i++) {
         free(vus[i]);
     }
