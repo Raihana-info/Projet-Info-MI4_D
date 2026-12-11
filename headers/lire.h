@@ -3,7 +3,6 @@
 
 #include <stdio.h>
 
-// Structure correspondant a une ligne du fichier CSV
 typedef struct {
     int annee;
     int id;
@@ -16,13 +15,12 @@ typedef struct {
     int trajet;
 } Ligne;
 
-// Ouverture du fichier CSV
+
 FILE *ouvrir(char *nom);
-
-// Lecture d'une ligne du fichier
 int lire(FILE *f, Ligne *l);
-
-// Saisie d'un entier par l'utilisateur
+void viderLigne(void);
 int saisir(void);
+
+#endif
 
 #endif
