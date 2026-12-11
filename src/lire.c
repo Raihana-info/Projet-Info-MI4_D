@@ -86,7 +86,7 @@ int saisir(void) {
             return 0;
         }
 
-        // Ligne trop longue : le \n n'a pas tenu dans le tableau
+        
         if (strlen(texte) == 99 && texte[98] != '\n') {
             viderLigne();
             printf("Saisie trop longue, recommencez : ");
