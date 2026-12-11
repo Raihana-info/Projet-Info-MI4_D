@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "lire.h"
 
 // Ouverture du fichier CSV
@@ -14,7 +15,6 @@ FILE *ouvrir(char *nom) {
         exit(1);
     }
 
-    // On passe la premiere ligne du fichier
     if (fgets(texte, 256, f) == NULL) {
         printf("Erreur : fichier vide ou illisible.\n");
         fclose(f);
@@ -42,7 +42,6 @@ int lire(FILE *f, Ligne *l) {
                     &l->naissance,
                     &l->trajet);
 
-        // Verification des informations lues
         if (nb == 9) {
             if (l->annee >= 2005 && l->annee <= 2024
                 && l->id >= 0
@@ -51,13 +50,13 @@ int lire(FILE *f, Ligne *l) {
             }
         }
 
-        // Arret du programme si la ligne est invalide
+   
         printf("Erreur : ligne invalide dans le fichier CSV.\n");
         fclose(f);
         exit(1);
     }
 
-    // Verification des erreurs de lecture
+ 
     if (ferror(f)) {
         printf("Erreur pendant la lecture du fichier.\n");
         fclose(f);
@@ -65,6 +64,15 @@ int lire(FILE *f, Ligne *l) {
     }
 
     return 0;
+}
+
+// Jette la fin de la ligne saisie (si elle depasse la taille du tableau)
+void viderLigne(void) {
+    int c;
+
+    do {
+        c = getchar();
+    } while (c != '\n' && c != EOF);
 }
 
 // Saisie d'un entier par l'utilisateur
@@ -78,10 +86,16 @@ int saisir(void) {
             return 0;
         }
 
-        if (sscanf(texte, "%d %c", &choix, &c) == 1) {
+        // Ligne trop longue : le \n n'a pas tenu dans le tableau
+        if (strlen(texte) == 99 && texte[98] != '\n') {
+            viderLigne();
+            printf("Saisie trop longue, recommencez : ");
+        }
+        else if (sscanf(texte, "%9d %c", &choix, &c) == 1) {
             return choix;
         }
-
-        printf("Saisie invalide, recommencez : ");
+        else {
+            printf("Saisie invalide, recommencez : ");
+        }
     }
 }
