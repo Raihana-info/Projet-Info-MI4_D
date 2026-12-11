@@ -14,16 +14,13 @@ void choixAnnee(Annee tab[20]) {
 
         annee = saisir();
 
-        // Arret du menu
         if (annee == 0) {
             return;
         }
 
-        // Verification de l'annee choisie
         if (annee >= 2005 && annee <= 2024) {
             i = annee - 2005;
 
-            // Affichage des statistiques
             printf("\n===== ANNEE %d =====\n", annee);
             printf("Nombre d'accidents : %d\n", tab[i].accidents);
             printf("Nombre d'indemnes : %d\n", tab[i].indemnes);
