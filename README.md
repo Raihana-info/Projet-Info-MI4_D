@@ -54,11 +54,6 @@ Pour supprimer les fichiers générés lors de la compilation :
 make clean
 ```
 
-Pour nettoyer puis recompiler le projet :
-
-```bash
-make rebuild
-```
 
 ## 4. Fichiers de données
 
