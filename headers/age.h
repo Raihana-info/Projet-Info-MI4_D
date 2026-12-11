@@ -3,6 +3,9 @@
 
 #include "lire.h"
 
+// Largeur de la plus grande barre de la pyramide
+#define LARGEUR_BARRE 40
+
 // Structure d'un element de la liste chainee
 typedef struct Age {
     int age;
@@ -26,7 +29,7 @@ void choixAge(Age *liste);
 int nombre(Age *p, int genre, int type);
 
 // Affichage d'une barre
-void barre(float pourcentage);
+void barre(float pourcentage, float plus_grand);
 
 // Affichage de la pyramide des ages
 void afficherAge(Age *liste, int choix, int genre, int type);
@@ -34,4 +37,5 @@ void afficherAge(Age *liste, int choix, int genre, int type);
 // Traitement des donnees par age
 void traiterAges(FILE *f);
 
+#endif
 #endif
