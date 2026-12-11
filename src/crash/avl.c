@@ -88,7 +88,7 @@ Accident *rotationGauche(Accident *a) {
 // Insertion d'un accident dans l'AVL
 Accident *inserer(Accident *racine, Ligne l) {
 
-    // Si l'emplacement est vide, on cree un accident
+ 
     if (racine == NULL) {
         racine = creerAccident();
 
@@ -103,7 +103,7 @@ Accident *inserer(Accident *racine, Ligne l) {
     long long nouvelleCle = cle(l.annee, l.id);
     long long cleRacine = cle(racine->annee, racine->id);
 
-    // Recherche de l'emplacement de l'accident
+  
     if (nouvelleCle < cleRacine) {
         racine->gauche = inserer(racine->gauche, l);
     }
@@ -111,18 +111,16 @@ Accident *inserer(Accident *racine, Ligne l) {
         racine->droite = inserer(racine->droite, l);
     }
     else {
-        // L'accident existe deja
+    
         ajouterVictime(racine, l);
         return racine;
     }
 
-    // Mise a jour de la hauteur
     racine->hauteur = 1 + maximum(hauteur(racine->gauche),
                                   hauteur(racine->droite));
 
     int eq = equilibre(racine);
 
-    // Desequilibre a gauche
     if (eq > 1) {
         if (equilibre(racine->gauche) < 0) {
             racine->gauche = rotationGauche(racine->gauche);
@@ -131,7 +129,7 @@ Accident *inserer(Accident *racine, Ligne l) {
         return rotationDroite(racine);
     }
 
-    // Desequilibre a droite
+    
     if (eq < -1) {
         if (equilibre(racine->droite) > 0) {
             racine->droite = rotationDroite(racine->droite);
