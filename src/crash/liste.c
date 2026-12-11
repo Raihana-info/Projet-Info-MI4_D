@@ -42,32 +42,32 @@ Vehicule *creerVehicule(void) {
 void ajouterVictime(Accident *a, Ligne l) {
     Vehicule *vehicule = a->vehicules;
 
-    // Recherche du vehicule dans la liste
+ 
     while (vehicule != NULL &&
            strcmp(vehicule->id, l.vehicule) != 0) {
         vehicule = vehicule->suivant;
     }
 
-    // Si le vehicule n'existe pas, on le cree
+ 
     if (vehicule == NULL) {
         vehicule = creerVehicule();
 
         strcpy(vehicule->id, l.vehicule);
 
-        // Ajout du vehicule en tete de liste
+       
         vehicule->suivant = a->vehicules;
         a->vehicules = vehicule;
     }
 
-    // Recuperation du trajet du conducteur
+
     if (l.type == 1) {
         vehicule->trajet = l.trajet;
     }
 
-    // Creation de la victime
+  
     Victime *victime = creerVictime();
 
-    // Calcul de l'age si la naissance est valide
+   
     if (l.naissance > 0 && l.naissance <= l.annee) {
         victime->age = l.annee - l.naissance;
     }
@@ -76,7 +76,6 @@ void ajouterVictime(Accident *a, Ligne l) {
     victime->type = l.type;
     victime->gravite = l.gravite;
 
-    // Ajout de la victime en tete de liste
     victime->suivant = vehicule->victimes;
     vehicule->victimes = victime;
 }
@@ -87,7 +86,6 @@ void libererVehicules(Vehicule *liste) {
         Vehicule *suivant = liste->suivant;
         Victime *victime = liste->victimes;
 
-        // Liberation des victimes du vehicule
         while (victime != NULL) {
             Victime *temp = victime->suivant;
 
@@ -95,7 +93,7 @@ void libererVehicules(Vehicule *liste) {
             victime = temp;
         }
 
-        // Liberation du vehicule
+       
         free(liste);
         liste = suivant;
     }
