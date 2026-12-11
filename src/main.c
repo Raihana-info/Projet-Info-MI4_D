@@ -30,7 +30,7 @@ int main(int argc, char *argv[]) {
     else if (strcmp(argv[1], "AGE_DATA") == 0) {
         traiterAges(f);
     }
-+
+
     else if (strcmp(argv[1], "CRASH_DATA") == 0) {
         traiterAccidents(f);
     }
