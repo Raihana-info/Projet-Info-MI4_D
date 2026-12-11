@@ -90,7 +90,7 @@ void afficherAccident(Accident *a) {
     printf("Annee : %d\n", a->annee);
     printf("Identifiant : %08d\n", a->id);
 
-    // Parcours des vehicules
+    
     while (vehicule != NULL) {
         printf("\n----------------------------------------\n");
         printf("Vehicule %d\n", numeroVehicule);
@@ -103,7 +103,7 @@ void afficherAccident(Accident *a) {
         Victime *victime = vehicule->victimes;
         int numeroVictime = 1;
 
-        // Parcours des victimes du vehicule
+       
         while (victime != NULL) {
             printf("\n  Victime %d\n", numeroVictime);
 
@@ -193,7 +193,7 @@ void traiterAccidents(FILE *f) {
 
     printf("Chargement termine.\n");
 
-    // Menu de recherche
+    
     choixAccident(racine);
 
     // Liberation de toute la memoire
