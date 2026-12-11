@@ -196,6 +196,6 @@ void traiterAccidents(FILE *f) {
     
     choixAccident(racine);
 
-    // Liberation de toute la memoire
+    
     libererAVL(racine);
 }
