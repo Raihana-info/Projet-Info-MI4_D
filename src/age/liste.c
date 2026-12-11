@@ -18,7 +18,7 @@ Age *creerAge(void) {
     p->age = 0;
     p->suivant = NULL;
 
-    // Initialisation des compteurs
+
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 4; j++) {
             p->nb[i][j] = 0;
@@ -37,7 +37,7 @@ Age *ajouterAge(Age *liste, Ligne l) {
     int genre;
     int type;
 
-    // Verification de l'annee de naissance
+  
     if (l.naissance <= 0 || l.naissance > l.annee) {
         return liste;
     }
@@ -46,12 +46,11 @@ Age *ajouterAge(Age *liste, Ligne l) {
     genre = l.genre;
     type = l.type;
 
-    // Gestion des genres inconnus
     if (genre < 1 || genre > 2) {
         genre = 0;
     }
 
-    // Gestion des types inconnus
+ 
     if (type < 1 || type > 3) {
         type = 0;
     }
@@ -59,25 +58,22 @@ Age *ajouterAge(Age *liste, Ligne l) {
     p = liste;
     precedent = NULL;
 
-    // Recherche de l'age dans la liste
+ 
     while (p != NULL && p->age < age) {
         precedent = p;
         p = p->suivant;
     }
 
-    // Si l'age existe deja
     if (p != NULL && p->age == age) {
         p->nb[genre][type]++;
         return liste;
     }
 
-    // Creation d'un nouvel element
     nouveau = creerAge();
     nouveau->age = age;
     nouveau->nb[genre][type] = 1;
     nouveau->suivant = p;
 
-    // Insertion dans la liste
     if (precedent == NULL) {
         liste = nouveau;
     }
@@ -106,7 +102,7 @@ void traiterAges(FILE *f) {
 
     liste = NULL;
 
-    // Lecture du fichier CSV
+    
     while (lire(f, &l) == 1) {
         liste = ajouterAge(liste, l);
     }
