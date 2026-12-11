@@ -47,7 +47,6 @@ void libererAVL(Accident *racine);
 
 void choixAccident(Accident *racine);
 
-// Traitement des donnees des accidents
 void traiterAccidents(FILE *f);
 
 #endif
