@@ -60,11 +60,9 @@ Accident *rotationDroite(Accident *a) {
     a->gauche = b->droite;
     b->droite = a;
 
-    a->hauteur = 1 + maximum(hauteur(a->gauche),
-                             hauteur(a->droite));
+    a->hauteur = 1 + maximum(hauteur(a->gauche), hauteur(a->droite));
 
-    b->hauteur = 1 + maximum(hauteur(b->gauche),
-                             hauteur(b->droite));
+    b->hauteur = 1 + maximum(hauteur(b->gauche), hauteur(b->droite));
 
     return b;
 }
@@ -76,11 +74,9 @@ Accident *rotationGauche(Accident *a) {
     a->droite = b->gauche;
     b->gauche = a;
 
-    a->hauteur = 1 + maximum(hauteur(a->gauche),
-                             hauteur(a->droite));
+    a->hauteur = 1 + maximum(hauteur(a->gauche), hauteur(a->droite));
 
-    b->hauteur = 1 + maximum(hauteur(b->gauche),
-                             hauteur(b->droite));
+    b->hauteur = 1 + maximum(hauteur(b->gauche), hauteur(b->droite));
 
     return b;
 }
@@ -116,8 +112,7 @@ Accident *inserer(Accident *racine, Ligne l) {
         return racine;
     }
 
-    racine->hauteur = 1 + maximum(hauteur(racine->gauche),
-                                  hauteur(racine->droite));
+    racine->hauteur = 1 + maximum(hauteur(racine->gauche), hauteur(racine->droite));
 
     int eq = equilibre(racine);
 
