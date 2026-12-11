@@ -1,90 +1,141 @@
-# CRASH TECH
+CRASH TECH
+Présentation du projet
 
+CRASH TECH est un programme développé en langage C permettant d'analyser les accidents de la route en France entre 2005 et 2024.
 
-## Presentation
+Le programme propose trois modes d'analyse :
 
-CrashTech est un programme realise en langage C qui permet
-d'etablir des statistiques sur les accidents de la route
-survenus en France entre 2005 et 2024.
-
-## Membres du groupe
-
-- Raihana Daofa
-- Alaa Ouazbir
+YEAR_DATA : statistiques des accidents par année.
+AGE_DATA : statistiques des victimes selon leur âge et leur genre.
+CRASH_DATA : recherche et consultation des informations sur un accident.
+Membres du groupe
+Raihana Daofa
+Alaa Ouazbir
 
 Groupe : MI4-D
 
-## Fichiers de donnees
+1. Prérequis
 
-Les fichiers CSV fournis avec le sujet sont places
-dans le dossier data/ du projet.
+Pour compiler et exécuter le projet, il faut disposer de :
 
-## Prerequis
+Git
+GCC
+Make
+2. Télécharger le projet
 
-Pour compiler le programme, il faut avoir installe :
-- GCC : compilateur du langage C.
-- Make : outil permettant la compilation automatique.
+Ouvrir un terminal et exécuter les commandes suivantes :
 
-## Compilation
+bash
+git clone https://github.com/Raihana-info/Projet-Info-MI4_D.git
 
-Pour compiler le programme :
 
-```bash
+Entrer dans le dossier du projet :
+
+bash
+cd Projet-Info-MI4_D
+
+3. Compiler le projet
+
+Pour compiler le programme, exécuter :
+
+bash
 make
-```
 
-## Execution
 
-Pour executer le programme :
+Pour supprimer les fichiers générés lors de la compilation :
 
-```bash
-./crashTech MODE nom_fichier
-```
-
-## Les differents modes
-
-### YEAR_DATA
-
-Permet de consulter les statistiques des accidents par annee :
-- Nombre total d'accidents
-- Nombre de personnes indemnes
-- Nombre de morts
-- Nombre de blesses graves
-- Nombre de blesses legers
-
-Exemple :
-
-```bash
-./crashTech YEAR_DATA data/cy_crash_tech_small_sorted.csv
-```
-
-### AGE_DATA
-
-Permet de consulter la repartition des victimes par age,
-par genre et par type de victime.
-
-Exemple :
-
-```bash
-./crashTech AGE_DATA data/cy_crash_tech_small_sorted.csv
-```
-
-### CRASH_DATA
-
-Permet de rechercher un accident a partir de son annee
-et de son identifiant, puis de consulter les vehicules
-et les victimes impliques dans cet accident.
-
-Exemple :
-
-```bash
-./crashTech CRASH_DATA data/cy_crash_tech_small_sorted.csv
-```
-
-## Nettoyage
-
-Pour supprimer les fichiers generes par la compilation :
-
-```bash
+bash
 make clean
-```
+
+
+Pour nettoyer puis recompiler le projet :
+
+bash
+make rebuild
+
+4. Fichiers de données
+
+Les fichiers CSV utilisés par le programme sont :
+
+cy_crash_tech_big_shuffled.csv
+cy_crash_tech_big_sorted.csv
+cy_crash_tech_small_shuffled.csv
+cy_crash_tech_small_sorted.csv
+cy_crash_tech_small2_shuffled.csv
+cy_crash_tech_small2_sorted.csv
+
+Ces fichiers doivent être placés directement à la racine du projet, au même niveau que le Makefile.
+
+5. Exécution du programme
+
+La commande générale est :
+
+bash
+./crashTech MODE nom_du_fichier.csv
+
+
+Remplacer MODE par le mode souhaité et nom_du_fichier.csv par le fichier de données à utiliser.
+
+5.1. Fichiers BIG
+
+YEAR_DATA
+
+bash
+./crashTech YEAR_DATA cy_crash_tech_big_sorted.csv
+./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv
+
+
+AGE_DATA
+
+bash
+./crashTech AGE_DATA cy_crash_tech_big_sorted.csv
+./crashTech AGE_DATA cy_crash_tech_big_shuffled.csv
+
+
+CRASH_DATA
+
+bash
+./crashTech CRASH_DATA cy_crash_tech_big_sorted.csv
+./crashTech CRASH_DATA cy_crash_tech_big_shuffled.csv
+
+5.2. Fichiers SMALL
+
+YEAR_DATA
+
+bash
+./crashTech YEAR_DATA cy_crash_tech_small_sorted.csv
+./crashTech YEAR_DATA cy_crash_tech_small_shuffled.csv
+./crashTech YEAR_DATA cy_crash_tech_small2_sorted.csv
+./crashTech YEAR_DATA cy_crash_tech_small2_shuffled.csv
+
+
+AGE_DATA
+
+bash
+./crashTech AGE_DATA cy_crash_tech_small_sorted.csv
+./crashTech AGE_DATA cy_crash_tech_small_shuffled.csv
+./crashTech AGE_DATA cy_crash_tech_small2_sorted.csv
+./crashTech AGE_DATA cy_crash_tech_small2_shuffled.csv
+
+
+CRASH_DATA
+
+bash
+./crashTech CRASH_DATA cy_crash_tech_small_sorted.csv
+./crashTech CRASH_DATA cy_crash_tech_small_shuffled.csv
+./crashTech CRASH_DATA cy_crash_tech_small2_sorted.csv
+./crashTech CRASH_DATA cy_crash_tech_small2_shuffled.csv
+
+6. Organisation du projet
+src/ : contient les fichiers sources du programme.
+src/year/ : contient les fichiers du mode YEAR_DATA.
+src/age/ : contient les fichiers du mode AGE_DATA.
+src/crash/ : contient les fichiers du mode CRASH_DATA.
+headers/ : contient les fichiers d'en-tête.
+Makefile : permet la compilation automatique du projet.
+Les fichiers CSV : contiennent les données utilisées par le programme.
+7. Remarque
+
+Les fichiers CSV doivent être présents à la racine du projet pour que les commandes d'exécution fonctionnent.
+
+Le projet doit être compilé avec make avant de pouvoir être exécuté.
